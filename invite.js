@@ -13,7 +13,7 @@ function isPosNumber(str) {
 }
 
 function setParagraphElementValues() {
-  if (!hasNoSpaces(placeId) || !isPosNumber(placeId)) {
+  if (typeof placeId !== "string" || !hasNoSpaces(placeId) || !isPosNumber(placeId)) {
     document.getElementById("placeId").textContent = "Invalid";
     document.getElementById("gameInstanceId").textContent = "Place ID must be valid";
   } else {
