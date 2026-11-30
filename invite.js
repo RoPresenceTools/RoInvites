@@ -18,7 +18,7 @@ function setParagraphElementValues() {
     document.getElementById("gameInstanceId").textContent = "Place ID must be valid";
   } else {
     document.getElementById("placeId").textContent = placeId;
-    if (gameInstanceId.trim() === "") {
+    if (typeof gameInstanceId !== "string" || gameInstanceId.trim() === "") {
       document.getElementById("gameInstanceId").textContent = "Not Provided";
     } else if (!hasNoSpaces(gameInstanceId)) {
       document.getElementById("gameInstanceId").textContent = "Invalid";
