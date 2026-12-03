@@ -1,4 +1,4 @@
 Updated from __v{0}__ to __v{1}__
 
 **Patch Notes:**
-- Updated `/help` with current information
+- Fixed `/help` formatting
