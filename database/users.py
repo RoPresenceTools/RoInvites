@@ -94,6 +94,7 @@ class UserManager:
                 if prev_discord["user_id"] != user_id:
                     return "You have already linked a different account."
 
+            # TODO: rework the verification system to make it game-based
             if not user_exists_in_ri:
                 user_data = await self.api.get_misc(f"https://users.roblox.com/v1/users/{user_id}")
                 if user_data["description"].lower().strip() != "i confirm that i am joining the invites program.":

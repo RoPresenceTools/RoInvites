@@ -60,14 +60,14 @@ class AnnouncementModal(discord.ui.Modal):
             if thumbnail_url is not None:
                 embed.set_thumbnail(url=thumbnail_url)
 
-        allowed_extensions = (".png", ".jpg", ".jpeg")
+        allowed_extensions = (".png", ".jpg", ".jpeg", ".gif")
         attachments = self.announcement_image_input.values
         if attachments:
             target_file = attachments[0] if isinstance(attachments, list) else attachments
             if target_file.filename.lower().endswith(allowed_extensions):
                 embed.set_image(url=target_file.url)
             else:
-                await interaction.followup.send("The uploaded image must be a .png, .jpg, or .jpeg file.", ephemeral=True)
+                await interaction.followup.send("The uploaded image must be a .png, .jpg, .jpeg, or .gif file.", ephemeral=True)
                 return
 
         for guild in interaction.client.guilds:

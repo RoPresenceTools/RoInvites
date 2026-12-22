@@ -1,4 +1,5 @@
 Updated from __v{0}__ to __v{1}__
 
 **Patch Notes:**
-- Fixed `/help` formatting
+- Removed the privileged message content intent
+- Added support for GIFs in `/admin announce`

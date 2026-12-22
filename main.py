@@ -19,7 +19,7 @@ headers = {
     "Cookie": f".ROBLOSECURITY={cookie}"
 }
 
-version = "2.9.3"
+version = "2.10.0"
 patch_notes = (Path(__file__).parent / "patch_notes.txt").read_text()
 
 backup_folder = Path(__file__).parent / "database" / "backups"

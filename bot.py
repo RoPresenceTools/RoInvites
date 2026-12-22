@@ -11,10 +11,10 @@ logger = logging.getLogger(__name__)
 class RobloxInvitesBot(commands.Bot):
     def __init__(self, api, version, patch_notes):
         intents = discord.Intents.default()
-        intents.message_content = True
+        # intents.message_content = True
         intents.members = True
         super().__init__(command_prefix="!", intents=intents)
-        
+
         self.db = database.Database()
         self.api = api
         self.version = version
