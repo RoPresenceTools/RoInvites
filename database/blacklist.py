@@ -1,9 +1,10 @@
 from .load_sql import load_sql
+from notifier.api import API
 
 class BlacklistManager:
     def __init__(self, pool, api):
         self.pool = pool
-        self.api = api
+        self.api: API = api
         self.queries = load_sql("blacklist.sql")
 
     async def check_blacklist(self, guild, place_id):

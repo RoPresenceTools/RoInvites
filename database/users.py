@@ -1,9 +1,10 @@
 from .load_sql import load_dir
+from notifier.api import API
 
 class UserManager:
     def __init__(self, pool, api):
         self.pool = pool
-        self.api = api
+        self.api: API = api
         self.queries = load_dir("users")
 
     async def get_display_name(self, user_id):

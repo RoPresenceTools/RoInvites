@@ -1,10 +1,11 @@
 from .load_sql import load_sql
+from notifier.api import API
 
 class SnapshotManager:
     def __init__(self, pool, bot, api):
         self.pool = pool
         self.bot = bot
-        self.api = api
+        self.api: API = api
         self.queries = load_sql("snapshots.sql")
 
     async def get_total_playtimes_unfiltered(self, user_ids):

@@ -1,10 +1,11 @@
 from .load_sql import load_dir
+from notifier.api import API
 
 class LeaderboardManager:
     def __init__(self, pool, bot, api):
         self.pool = pool
         self.bot = bot
-        self.api = api
+        self.api: API = api
         self.queries = load_dir("leaderboards")
 
     async def get_leaderboard_position(self, guild, user_id):

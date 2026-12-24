@@ -1,9 +1,10 @@
 from .load_sql import load_sql
+from notifier.api import API
 
 class PresenceManager:
     def __init__(self, pool, api, user_manager):
         self.pool = pool
-        self.api = api
+        self.api: API = api
         self.user_manager = user_manager
         self.queries = load_sql("presences.sql")
 

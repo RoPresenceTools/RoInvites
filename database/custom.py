@@ -1,9 +1,10 @@
 from .load_sql import load_sql
+from notifier.api import API
 
 class CGTManager:
     def __init__(self, pool, api):
         self.pool = pool
-        self.api = api
+        self.api: API = api
         self.queries = load_sql("custom.sql")
 
     async def get_custom_title(self, guild, universe_id):
