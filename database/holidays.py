@@ -2,6 +2,7 @@ import random
 from datetime import datetime
 
 HOLIDAY_COLORS = {
+    "12-24-2026": [409643, 11607601, 16777214],
     "12-25-2026": [409643, 11607601, 16777214]
 }
 
