@@ -49,6 +49,7 @@ class RobloxInvitesBot(commands.Bot):
         await self.tree.sync()
 
     async def reload_extensions(self, interaction):
+        importlib.reload(database.holidays)
         importlib.reload(database.users)
         importlib.reload(database.metadata)
         importlib.reload(database.transfers)

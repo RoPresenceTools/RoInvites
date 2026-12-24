@@ -4,6 +4,7 @@ from styling.ansi import *
 from styling.ri_colors import *
 from styling.formatting import *
 from database.database import *
+from database.holidays import *
 
 logger = logging.getLogger(__name__)
 
@@ -161,6 +162,9 @@ class TrackerCore:
             for user in joined:
                 embed_desc += f"\n- {user[0]} (@{user[1]})"
             embed_desc += f"\n\nTotal playtime for this game: {playtime_str}\n**Join them** in *{game}* with the button below!"
+
+        if is_holiday():
+            embed_color = get_holiday_color()
 
         invite_channel = await self.bot.settings_manager.get_channel(guild, "invite")
         embed = discord.Embed(

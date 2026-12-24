@@ -1,5 +1,6 @@
 import discord
 import logging
+from database.holidays import *
 from discord import app_commands
 from discord.ext import commands
 
@@ -44,10 +45,17 @@ class AnnouncementModal(discord.ui.Modal):
         self.value = self.announcement_input.value
         await interaction.response.defer()
 
+        if is_holiday() and self.hex_input.value.strip() == "":
+            embed_color = get_holiday_color()
+        elif self.hex_input.value.strip() == "":
+            embed_color = discord.Color.dark_purple()
+        else:
+            embed_color = int(self.hex_input.value, 16)
+
         embed = discord.Embed(
             title="Global Announcement",
             description=self.value,
-            color=discord.Color.dark_purple() if self.hex_input.value.strip() == "" else int(self.hex_input.value, 16),
+            color=embed_color,
         )
 
         user_id = await interaction.client.user_manager.get_user_from_discord_id(interaction.user)
